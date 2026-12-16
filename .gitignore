@@ -1,0 +1,23 @@
+# Local generated files
+/build/
+*.log
+__pycache__/
+*.py[cod]
+.pytest_cache/
+
+# Local/private production inventory (never commit real internal addresses)
+/inventory/production.private.json
+/inventory/*.private.json
+
+# TLS private keys and certificates (never commit these)
+*.key
+*.pem
+*.p12
+*.pfx
+*.crt
+
+# Editor / OS files
+.vscode/
+.idea/
+.DS_Store
+Thumbs.db

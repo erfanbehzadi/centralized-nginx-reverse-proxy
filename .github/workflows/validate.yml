@@ -1,0 +1,57 @@
+name: Validate gateway configuration
+
+on:
+  push:
+  pull_request:
+
+permissions:
+  contents: read
+
+jobs:
+  validate:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Check out repository
+        uses: actions/checkout@v4
+
+      - name: Set up Python
+        uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+
+      - name: Validate service inventories
+        run: |
+          python scripts/generate.py --inventory inventory/lab.json --mode lab --output build/lab --validate-only
+          python scripts/generate.py --inventory inventory/production.example.json --mode production --output build/production --validate-only
+
+      - name: Run generator tests
+        run: python -m unittest discover -s tests -v
+
+      - name: Generate the lab TLS certificate
+        run: |
+          openssl req -x509 -nodes -days 2 -newkey rsa:2048 \
+            -keyout lab/certs/lab.key -out lab/certs/lab.crt \
+            -config lab/certs/openssl.cnf -extensions v3_req \
+            -subj "/CN=service01.lab.test"
+
+      - name: Generate Nginx configuration
+        run: python scripts/generate.py --inventory inventory/lab.json --mode lab --output build/lab
+
+      - name: Verify the lab certificate covers all 20 service names
+        run: python scripts/validate-certificate.py --inventory inventory/lab.json --certificate lab/certs/lab.crt
+
+      - name: Validate Docker Compose structure
+        run: docker compose -f lab/docker-compose.yml config --quiet
+
+      - name: Start the complete 20-service lab
+        run: docker compose -f lab/docker-compose.yml up --build -d
+
+      - name: Validate Nginx inside the gateway network
+        run: docker compose -f lab/docker-compose.yml exec -T gateway nginx -t
+
+      - name: Test all 20 hostname routes
+        run: ./scripts/test-lab.sh
+
+      - name: Stop the lab
+        if: always()
+        run: docker compose -f lab/docker-compose.yml down -v

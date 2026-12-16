@@ -1,0 +1,36 @@
+[req]
+prompt = no
+distinguished_name = dn
+x509_extensions = v3_req
+
+[dn]
+CN = service01.lab.test
+O = Centralized Gateway Local Lab
+
+[v3_req]
+subjectAltName = @alt_names
+basicConstraints = critical,CA:FALSE
+keyUsage = critical,digitalSignature,keyEncipherment
+extendedKeyUsage = serverAuth
+
+[alt_names]
+DNS.1=service01.lab.test
+DNS.2=service02.lab.test
+DNS.3=service03.lab.test
+DNS.4=service04.lab.test
+DNS.5=service05.lab.test
+DNS.6=service06.lab.test
+DNS.7=service07.lab.test
+DNS.8=service08.lab.test
+DNS.9=service09.lab.test
+DNS.10=service10.lab.test
+DNS.11=service11.lab.test
+DNS.12=service12.lab.test
+DNS.13=service13.lab.test
+DNS.14=service14.lab.test
+DNS.15=service15.lab.test
+DNS.16=service16.lab.test
+DNS.17=service17.lab.test
+DNS.18=service18.lab.test
+DNS.19=service19.lab.test
+DNS.20=service20.lab.test

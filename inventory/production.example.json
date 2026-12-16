@@ -1,0 +1,185 @@
+{
+  "project": "centralized-nginx-reverse-proxy",
+  "services": [
+    {
+      "id": "app-01",
+      "domain": "app01.example.com",
+      "upstream": {
+        "host": "192.0.2.10",
+        "port": 8080
+      },
+      "description": "Example internal application 01"
+    },
+    {
+      "id": "app-02",
+      "domain": "app02.example.com",
+      "upstream": {
+        "host": "192.0.2.11",
+        "port": 8000
+      },
+      "description": "Example internal application 02"
+    },
+    {
+      "id": "app-03",
+      "domain": "app03.example.com",
+      "upstream": {
+        "host": "192.0.2.12",
+        "port": 8080
+      },
+      "description": "Example internal application 03"
+    },
+    {
+      "id": "app-04",
+      "domain": "app04.example.com",
+      "upstream": {
+        "host": "192.0.2.13",
+        "port": 8000
+      },
+      "description": "Example internal application 04"
+    },
+    {
+      "id": "app-05",
+      "domain": "app05.example.com",
+      "upstream": {
+        "host": "192.0.2.14",
+        "port": 8080
+      },
+      "description": "Example internal application 05"
+    },
+    {
+      "id": "app-06",
+      "domain": "app06.example.com",
+      "upstream": {
+        "host": "192.0.2.15",
+        "port": 8000
+      },
+      "description": "Example internal application 06"
+    },
+    {
+      "id": "app-07",
+      "domain": "app07.example.com",
+      "upstream": {
+        "host": "192.0.2.16",
+        "port": 8080
+      },
+      "description": "Example internal application 07"
+    },
+    {
+      "id": "app-08",
+      "domain": "app08.example.com",
+      "upstream": {
+        "host": "192.0.2.17",
+        "port": 8000
+      },
+      "description": "Example internal application 08"
+    },
+    {
+      "id": "app-09",
+      "domain": "app09.example.com",
+      "upstream": {
+        "host": "192.0.2.18",
+        "port": 8080
+      },
+      "description": "Example internal application 09"
+    },
+    {
+      "id": "app-10",
+      "domain": "app10.example.com",
+      "upstream": {
+        "host": "192.0.2.19",
+        "port": 8000
+      },
+      "description": "Example internal application 10"
+    },
+    {
+      "id": "app-11",
+      "domain": "app11.example.com",
+      "upstream": {
+        "host": "198.51.100.10",
+        "port": 8080
+      },
+      "description": "Example internal application 11"
+    },
+    {
+      "id": "app-12",
+      "domain": "app12.example.com",
+      "upstream": {
+        "host": "198.51.100.11",
+        "port": 8000
+      },
+      "description": "Example internal application 12"
+    },
+    {
+      "id": "app-13",
+      "domain": "app13.example.com",
+      "upstream": {
+        "host": "198.51.100.12",
+        "port": 8080
+      },
+      "description": "Example internal application 13"
+    },
+    {
+      "id": "app-14",
+      "domain": "app14.example.com",
+      "upstream": {
+        "host": "198.51.100.13",
+        "port": 8000
+      },
+      "description": "Example internal application 14"
+    },
+    {
+      "id": "app-15",
+      "domain": "app15.example.com",
+      "upstream": {
+        "host": "198.51.100.14",
+        "port": 8080
+      },
+      "description": "Example internal application 15"
+    },
+    {
+      "id": "app-16",
+      "domain": "app16.example.com",
+      "upstream": {
+        "host": "198.51.100.15",
+        "port": 8000
+      },
+      "description": "Example internal application 16"
+    },
+    {
+      "id": "app-17",
+      "domain": "app17.example.com",
+      "upstream": {
+        "host": "198.51.100.16",
+        "port": 8080
+      },
+      "description": "Example internal application 17"
+    },
+    {
+      "id": "app-18",
+      "domain": "app18.example.com",
+      "upstream": {
+        "host": "198.51.100.17",
+        "port": 8000
+      },
+      "description": "Example internal application 18"
+    },
+    {
+      "id": "app-19",
+      "domain": "app19.example.com",
+      "upstream": {
+        "host": "198.51.100.18",
+        "port": 8080
+      },
+      "description": "Example internal application 19"
+    },
+    {
+      "id": "app-20",
+      "domain": "app20.example.com",
+      "upstream": {
+        "host": "198.51.100.19",
+        "port": 8000
+      },
+      "description": "Example internal application 20"
+    }
+  ]
+}

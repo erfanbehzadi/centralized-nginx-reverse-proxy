@@ -1,0 +1,185 @@
+{
+  "project": "centralized-nginx-reverse-proxy",
+  "services": [
+    {
+      "id": "service-01",
+      "domain": "service01.lab.test",
+      "upstream": {
+        "host": "backend-01",
+        "port": 8080
+      },
+      "description": "Demonstration backend 01"
+    },
+    {
+      "id": "service-02",
+      "domain": "service02.lab.test",
+      "upstream": {
+        "host": "backend-02",
+        "port": 8080
+      },
+      "description": "Demonstration backend 02"
+    },
+    {
+      "id": "service-03",
+      "domain": "service03.lab.test",
+      "upstream": {
+        "host": "backend-03",
+        "port": 8080
+      },
+      "description": "Demonstration backend 03"
+    },
+    {
+      "id": "service-04",
+      "domain": "service04.lab.test",
+      "upstream": {
+        "host": "backend-04",
+        "port": 8080
+      },
+      "description": "Demonstration backend 04"
+    },
+    {
+      "id": "service-05",
+      "domain": "service05.lab.test",
+      "upstream": {
+        "host": "backend-05",
+        "port": 8080
+      },
+      "description": "Demonstration backend 05"
+    },
+    {
+      "id": "service-06",
+      "domain": "service06.lab.test",
+      "upstream": {
+        "host": "backend-06",
+        "port": 8080
+      },
+      "description": "Demonstration backend 06"
+    },
+    {
+      "id": "service-07",
+      "domain": "service07.lab.test",
+      "upstream": {
+        "host": "backend-07",
+        "port": 8080
+      },
+      "description": "Demonstration backend 07"
+    },
+    {
+      "id": "service-08",
+      "domain": "service08.lab.test",
+      "upstream": {
+        "host": "backend-08",
+        "port": 8080
+      },
+      "description": "Demonstration backend 08"
+    },
+    {
+      "id": "service-09",
+      "domain": "service09.lab.test",
+      "upstream": {
+        "host": "backend-09",
+        "port": 8080
+      },
+      "description": "Demonstration backend 09"
+    },
+    {
+      "id": "service-10",
+      "domain": "service10.lab.test",
+      "upstream": {
+        "host": "backend-10",
+        "port": 8080
+      },
+      "description": "Demonstration backend 10"
+    },
+    {
+      "id": "service-11",
+      "domain": "service11.lab.test",
+      "upstream": {
+        "host": "backend-11",
+        "port": 8080
+      },
+      "description": "Demonstration backend 11"
+    },
+    {
+      "id": "service-12",
+      "domain": "service12.lab.test",
+      "upstream": {
+        "host": "backend-12",
+        "port": 8080
+      },
+      "description": "Demonstration backend 12"
+    },
+    {
+      "id": "service-13",
+      "domain": "service13.lab.test",
+      "upstream": {
+        "host": "backend-13",
+        "port": 8080
+      },
+      "description": "Demonstration backend 13"
+    },
+    {
+      "id": "service-14",
+      "domain": "service14.lab.test",
+      "upstream": {
+        "host": "backend-14",
+        "port": 8080
+      },
+      "description": "Demonstration backend 14"
+    },
+    {
+      "id": "service-15",
+      "domain": "service15.lab.test",
+      "upstream": {
+        "host": "backend-15",
+        "port": 8080
+      },
+      "description": "Demonstration backend 15"
+    },
+    {
+      "id": "service-16",
+      "domain": "service16.lab.test",
+      "upstream": {
+        "host": "backend-16",
+        "port": 8080
+      },
+      "description": "Demonstration backend 16"
+    },
+    {
+      "id": "service-17",
+      "domain": "service17.lab.test",
+      "upstream": {
+        "host": "backend-17",
+        "port": 8080
+      },
+      "description": "Demonstration backend 17"
+    },
+    {
+      "id": "service-18",
+      "domain": "service18.lab.test",
+      "upstream": {
+        "host": "backend-18",
+        "port": 8080
+      },
+      "description": "Demonstration backend 18"
+    },
+    {
+      "id": "service-19",
+      "domain": "service19.lab.test",
+      "upstream": {
+        "host": "backend-19",
+        "port": 8080
+      },
+      "description": "Demonstration backend 19"
+    },
+    {
+      "id": "service-20",
+      "domain": "service20.lab.test",
+      "upstream": {
+        "host": "backend-20",
+        "port": 8080
+      },
+      "description": "Demonstration backend 20"
+    }
+  ]
+}

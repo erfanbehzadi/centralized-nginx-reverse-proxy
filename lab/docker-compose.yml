@@ -1,3 +1,17 @@
+x-backend-common: &backend-common
+  image: gateway-lab-backend:local
+  pull_policy: never
+  restart: unless-stopped
+  expose:
+    - "8080"
+  read_only: true
+  tmpfs:
+    - /tmp
+  security_opt:
+    - no-new-privileges:true
+  networks:
+    - gateway-net
+
 services:
   gateway:
     image: nginx:1.28-alpine
@@ -70,306 +84,107 @@ services:
       - gateway-net
 
   backend-01:
+    <<: *backend-common
+    pull_policy: build
     build:
       context: ./backend
-    image: gateway-lab-backend:local
     environment:
       SERVICE_NAME: "backend-01"
-    restart: unless-stopped
-    expose:
-      - "8080"
-    read_only: true
-    tmpfs:
-      - /tmp
-    security_opt:
-      - no-new-privileges:true
-    networks:
-      - gateway-net
 
   backend-02:
-    image: gateway-lab-backend:local
+    <<: *backend-common
     environment:
       SERVICE_NAME: "backend-02"
-    restart: unless-stopped
-    expose:
-      - "8080"
-    read_only: true
-    tmpfs:
-      - /tmp
-    security_opt:
-      - no-new-privileges:true
-    networks:
-      - gateway-net
 
   backend-03:
-    image: gateway-lab-backend:local
+    <<: *backend-common
     environment:
       SERVICE_NAME: "backend-03"
-    restart: unless-stopped
-    expose:
-      - "8080"
-    read_only: true
-    tmpfs:
-      - /tmp
-    security_opt:
-      - no-new-privileges:true
-    networks:
-      - gateway-net
 
   backend-04:
-    image: gateway-lab-backend:local
+    <<: *backend-common
     environment:
       SERVICE_NAME: "backend-04"
-    restart: unless-stopped
-    expose:
-      - "8080"
-    read_only: true
-    tmpfs:
-      - /tmp
-    security_opt:
-      - no-new-privileges:true
-    networks:
-      - gateway-net
 
   backend-05:
-    image: gateway-lab-backend:local
+    <<: *backend-common
     environment:
       SERVICE_NAME: "backend-05"
-    restart: unless-stopped
-    expose:
-      - "8080"
-    read_only: true
-    tmpfs:
-      - /tmp
-    security_opt:
-      - no-new-privileges:true
-    networks:
-      - gateway-net
 
   backend-06:
-    image: gateway-lab-backend:local
+    <<: *backend-common
     environment:
       SERVICE_NAME: "backend-06"
-    restart: unless-stopped
-    expose:
-      - "8080"
-    read_only: true
-    tmpfs:
-      - /tmp
-    security_opt:
-      - no-new-privileges:true
-    networks:
-      - gateway-net
 
   backend-07:
-    image: gateway-lab-backend:local
+    <<: *backend-common
     environment:
       SERVICE_NAME: "backend-07"
-    restart: unless-stopped
-    expose:
-      - "8080"
-    read_only: true
-    tmpfs:
-      - /tmp
-    security_opt:
-      - no-new-privileges:true
-    networks:
-      - gateway-net
 
   backend-08:
-    image: gateway-lab-backend:local
+    <<: *backend-common
     environment:
       SERVICE_NAME: "backend-08"
-    restart: unless-stopped
-    expose:
-      - "8080"
-    read_only: true
-    tmpfs:
-      - /tmp
-    security_opt:
-      - no-new-privileges:true
-    networks:
-      - gateway-net
 
   backend-09:
-    image: gateway-lab-backend:local
+    <<: *backend-common
     environment:
       SERVICE_NAME: "backend-09"
-    restart: unless-stopped
-    expose:
-      - "8080"
-    read_only: true
-    tmpfs:
-      - /tmp
-    security_opt:
-      - no-new-privileges:true
-    networks:
-      - gateway-net
 
   backend-10:
-    image: gateway-lab-backend:local
+    <<: *backend-common
     environment:
       SERVICE_NAME: "backend-10"
-    restart: unless-stopped
-    expose:
-      - "8080"
-    read_only: true
-    tmpfs:
-      - /tmp
-    security_opt:
-      - no-new-privileges:true
-    networks:
-      - gateway-net
 
   backend-11:
-    image: gateway-lab-backend:local
+    <<: *backend-common
     environment:
       SERVICE_NAME: "backend-11"
-    restart: unless-stopped
-    expose:
-      - "8080"
-    read_only: true
-    tmpfs:
-      - /tmp
-    security_opt:
-      - no-new-privileges:true
-    networks:
-      - gateway-net
 
   backend-12:
-    image: gateway-lab-backend:local
+    <<: *backend-common
     environment:
       SERVICE_NAME: "backend-12"
-    restart: unless-stopped
-    expose:
-      - "8080"
-    read_only: true
-    tmpfs:
-      - /tmp
-    security_opt:
-      - no-new-privileges:true
-    networks:
-      - gateway-net
 
   backend-13:
-    image: gateway-lab-backend:local
+    <<: *backend-common
     environment:
       SERVICE_NAME: "backend-13"
-    restart: unless-stopped
-    expose:
-      - "8080"
-    read_only: true
-    tmpfs:
-      - /tmp
-    security_opt:
-      - no-new-privileges:true
-    networks:
-      - gateway-net
 
   backend-14:
-    image: gateway-lab-backend:local
+    <<: *backend-common
     environment:
       SERVICE_NAME: "backend-14"
-    restart: unless-stopped
-    expose:
-      - "8080"
-    read_only: true
-    tmpfs:
-      - /tmp
-    security_opt:
-      - no-new-privileges:true
-    networks:
-      - gateway-net
 
   backend-15:
-    image: gateway-lab-backend:local
+    <<: *backend-common
     environment:
       SERVICE_NAME: "backend-15"
-    restart: unless-stopped
-    expose:
-      - "8080"
-    read_only: true
-    tmpfs:
-      - /tmp
-    security_opt:
-      - no-new-privileges:true
-    networks:
-      - gateway-net
 
   backend-16:
-    image: gateway-lab-backend:local
+    <<: *backend-common
     environment:
       SERVICE_NAME: "backend-16"
-    restart: unless-stopped
-    expose:
-      - "8080"
-    read_only: true
-    tmpfs:
-      - /tmp
-    security_opt:
-      - no-new-privileges:true
-    networks:
-      - gateway-net
 
   backend-17:
-    image: gateway-lab-backend:local
+    <<: *backend-common
     environment:
       SERVICE_NAME: "backend-17"
-    restart: unless-stopped
-    expose:
-      - "8080"
-    read_only: true
-    tmpfs:
-      - /tmp
-    security_opt:
-      - no-new-privileges:true
-    networks:
-      - gateway-net
 
   backend-18:
-    image: gateway-lab-backend:local
+    <<: *backend-common
     environment:
       SERVICE_NAME: "backend-18"
-    restart: unless-stopped
-    expose:
-      - "8080"
-    read_only: true
-    tmpfs:
-      - /tmp
-    security_opt:
-      - no-new-privileges:true
-    networks:
-      - gateway-net
 
   backend-19:
-    image: gateway-lab-backend:local
+    <<: *backend-common
     environment:
       SERVICE_NAME: "backend-19"
-    restart: unless-stopped
-    expose:
-      - "8080"
-    read_only: true
-    tmpfs:
-      - /tmp
-    security_opt:
-      - no-new-privileges:true
-    networks:
-      - gateway-net
 
   backend-20:
-    image: gateway-lab-backend:local
+    <<: *backend-common
     environment:
       SERVICE_NAME: "backend-20"
-    restart: unless-stopped
-    expose:
-      - "8080"
-    read_only: true
-    tmpfs:
-      - /tmp
-    security_opt:
-      - no-new-privileges:true
-    networks:
-      - gateway-net
 
 networks:
   gateway-net:

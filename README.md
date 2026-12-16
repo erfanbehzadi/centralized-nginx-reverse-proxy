@@ -22,7 +22,7 @@ This repository demonstrates a centralized reverse-proxy design for environments
 
 Instead of maintaining TLS certificates and service-facing web-server configuration independently on every application host, service DNS names point to one gateway VM. Nginx terminates HTTPS centrally and forwards each request to the configured backend using the requested hostname.
 
-The project includes a **20-service local lab**, a validated JSON inventory, a small configuration generator, and an Ubuntu deployment workflow. All included domains and upstream addresses are examples reserved for documentation or local testing.
+The project includes a **20-service local lab**, a validated JSON inventory, a configuration generator, an Ubuntu deployment workflow, and automated GitHub Actions validation. All included domains and upstream addresses are examples reserved for documentation or local testing.
 
 > **Scope:** This project centralizes the gateway layer (DNS target, TLS termination, virtual hosts, proxy routing, and gateway logs). It does not remotely administer operating systems or application settings on backend servers, and it does not replace infrastructure monitoring such as Zabbix or Prometheus.
 
@@ -58,36 +58,42 @@ A centralized gateway provides:
 
 The gateway uses one SAN certificate covering every managed service hostname. For private services reachable only over a corporate LAN or VPN, the recommended model is an organization-managed internal CA: the internal PKI issues and renews the certificate, while the gateway validates SAN coverage, checks the Nginx configuration, and reloads Nginx after renewal. A separate optional Certbot workflow is included for publicly validated domains.
 
-**Important certificate constraint:** Public ACME certificate authorities cannot issue publicly trusted certificates for private-only suffixes such as `.local` or `.test`. For internal-only services, use your organization's internal CA and distribute its trusted root certificate to managed client devices. The included Certbot deployment script implements HTTP-01 validation and therefore requires real public hostnames to resolve to the gateway and inbound TCP/80 to be reachable by the ACME validation service.
+**Important certificate constraint:** Public ACME certificate authorities cannot issue publicly trusted certificates for private-only suffixes such as `.local` or `.test`. For internal-only services, use your organization's internal CA and distribute its trusted root certificate to managed client devices.
+
+The included Certbot deployment script implements HTTP-01 validation and therefore requires real public hostnames to resolve to the gateway and inbound TCP/80 to be reachable by the ACME validation service.
 
 ## Repository contents
 
 ```text
 .
-├── .github/workflows/validate.yml
-├── docs/images/                 # Local SVG diagrams used by README
+├── .github/
+│   └── workflows/
+│       └── validate.yml              # GitHub Actions validation workflow
+├── docs/
+│   └── images/                       # Local SVG diagrams used by README
 ├── inventory/
-│   ├── lab.json                 # 20 Docker-network demo services
-│   └── production.example.json  # 20 sanitized example backends
+│   ├── lab.json                      # 20 Docker-network demo services
+│   └── production.example.json       # 20 sanitized example backends
 ├── lab/
-│   ├── backend/                 # Tiny standard-library demo HTTP app
-│   ├── certs/                   # Local SAN certificate configuration
-│   └── docker-compose.yml       # Gateway + 20 backends
+│   ├── backend/                      # Tiny standard-library demo HTTP app
+│   ├── certs/                        # Local SAN certificate configuration
+│   └── docker-compose.yml            # Gateway + 20 backends
 ├── nginx/
-│   ├── nginx.conf               # Lab Nginx main configuration
-│   └── templates/               # Shared HTTP defaults and fallback hosts
+│   ├── nginx.conf                    # Lab Nginx main configuration
+│   └── templates/                    # Shared HTTP defaults and fallback hosts
 ├── scripts/
-│   ├── generate.py              # Inventory validation + vhost generation
-│   ├── start-lab.*               # Start the local lab
-│   ├── test-lab.*                # Test all 20 host-based routes
-│   ├── stop-lab.*                # Stop the local lab
-│   ├── validate-production-inventory.py # Reject sample values before deployment
-│   ├── validate-certificate.py    # Ensure all services are covered by TLS SANs
-│   ├── deploy-ubuntu.sh           # Initial Ubuntu deployment + ACME HTTP-01
+│   ├── generate.py                   # Inventory validation + vhost generation
+│   ├── start-lab.*                   # Start the local lab
+│   ├── test-lab.*                    # Test all 20 host-based routes
+│   ├── stop-lab.*                    # Stop the local lab
+│   ├── validate-production-inventory.py
+│   ├── validate-certificate.py       # Ensure all services are covered by TLS SANs
+│   ├── deploy-ubuntu.sh              # Initial Ubuntu deployment + ACME HTTP-01
 │   ├── install-internal-ca-ubuntu.sh # Initial install using an internal CA
-│   ├── apply-config-ubuntu.sh     # Safe configuration update + rollback
-│   └── reload-after-certificate-renewal.sh # Validate + reload after PKI renewal
-└── tests/test_generator.py       # Inventory validation tests
+│   ├── apply-config-ubuntu.sh        # Safe configuration update + rollback
+│   └── reload-after-certificate-renewal.sh
+└── tests/
+    └── test_generator.py             # Inventory validation tests
 ```
 
 ## Run the 20-service lab
@@ -235,7 +241,8 @@ sudo chmod 600 /etc/nginx/ssl/centralized-gateway/privkey.pem
 Install the generated gateway configuration:
 
 ```bash
-sudo GATEWAY_CERT_DIR=/etc/nginx/ssl/centralized-gateway   ./scripts/install-internal-ca-ubuntu.sh inventory/production.private.json
+sudo GATEWAY_CERT_DIR=/etc/nginx/ssl/centralized-gateway \
+  ./scripts/install-internal-ca-ubuntu.sh inventory/production.private.json
 ```
 
 The installer checks the inventory, backs up existing gateway files, validates the configuration with `nginx -t`, and reloads Nginx only after validation succeeds. It is intended for a **dedicated gateway VM** and moves Ubuntu's stock `sites-enabled/default` symlink into its backup directory. It refuses to move a regular custom file.
@@ -245,7 +252,8 @@ Install the organization's internal root CA on client devices through the approv
 Certificate renewal remains the responsibility of the internal PKI. Configure its post-renewal hook to run this script after atomically replacing `fullchain.pem` and `privkey.pem`:
 
 ```bash
-sudo GATEWAY_CERT_DIR=/etc/nginx/ssl/centralized-gateway   ./scripts/reload-after-certificate-renewal.sh inventory/production.private.json
+sudo GATEWAY_CERT_DIR=/etc/nginx/ssl/centralized-gateway \
+  ./scripts/reload-after-certificate-renewal.sh inventory/production.private.json
 ```
 
 The hook first verifies that the renewed certificate still covers every service hostname, then runs `nginx -t` and reloads Nginx only when both checks succeed.
@@ -256,7 +264,8 @@ Use the included Certbot installer only when every hostname is a real domain con
 
 ```bash
 export GATEWAY_CONTACT_EMAIL="ops-contact@your-owned-domain.example"
-sudo --preserve-env=GATEWAY_CONTACT_EMAIL   ./scripts/deploy-ubuntu.sh inventory/production.private.json
+sudo --preserve-env=GATEWAY_CONTACT_EMAIL \
+  ./scripts/deploy-ubuntu.sh inventory/production.private.json
 ```
 
 The installer requests one SAN certificate covering all inventory hostnames, installs the HTTPS virtual hosts, and creates a Certbot deploy hook that runs `nginx -t` and reloads Nginx after a successful renewal. Certbot retains the hostname set from the issued certificate configuration. For a public domain with private DNS records, a supported DNS-01 Certbot plugin may be used instead, but that workflow must be configured separately.
@@ -268,7 +277,8 @@ Edit `inventory/production.private.json` on the gateway VM. Add, change, or remo
 For an internal-CA certificate:
 
 ```bash
-sudo GATEWAY_CERT_DIR=/etc/nginx/ssl/centralized-gateway   ./scripts/apply-config-ubuntu.sh inventory/production.private.json
+sudo GATEWAY_CERT_DIR=/etc/nginx/ssl/centralized-gateway \
+  ./scripts/apply-config-ubuntu.sh inventory/production.private.json
 ```
 
 For a Certbot-managed certificate:
@@ -331,9 +341,10 @@ The generator checks service IDs, hostname syntax, duplicate domains, backend ho
 | Certificate mismatch | Hostname missing from SAN certificate | Check Certbot certificate names and renewal logs |
 | ACME HTTP-01 fails | DNS does not point to gateway or TCP/80 is blocked | Check DNS from outside and firewall/NAT rules |
 | `nginx -t` fails | Invalid or conflicting configuration | Do not reload; restore the last known-good config |
-| `429 Too Many Requests` | Gateway rate limit reached | Review client traffic and tune `limit_req` carefully |
+| `429 Too Many Requests` from Nginx | Gateway request limit reached | Review client traffic and tune `limit_req` carefully |
+| Docker Hub `429 Too Many Requests` in GitHub Actions | Docker Hub authentication or registry rate limiting | Confirm the repository variable and secret below; inspect the failed Docker pull step |
 
-Useful checks:
+Useful checks on an Ubuntu gateway:
 
 ```bash
 sudo nginx -t
@@ -345,12 +356,31 @@ sudo certbot renew --dry-run
 
 ## Development and tests
 
+Run the local generator tests:
+
 ```bash
 python -m unittest discover -s tests -v
 python scripts/generate.py --inventory inventory/lab.json --mode lab --output build/lab
 ```
 
-GitHub Actions validates both sample inventories, runs the Python validation tests, checks Docker Compose syntax, starts the complete isolated lab network, validates Nginx in that network, and exercises all 20 host-based routes.
+### GitHub Actions validation
+
+The workflow at `.github/workflows/validate.yml` runs when code is pushed or a pull request is opened. It validates both sample inventories, runs the Python unit tests, generates and checks the lab TLS certificate, validates the Docker Compose configuration, starts the isolated 20-service lab, checks Nginx, and tests all 20 hostname-based routes.
+
+The Docker integration stage pulls public base images from Docker Hub. To reduce anonymous pull throttling, the workflow authenticates to Docker Hub before starting the lab. Configure these two repository-level values:
+
+| GitHub setting | Name | Value |
+|---|---|---|
+| **Settings → Secrets and variables → Actions → Variables** | `DOCKERHUB_USERNAME` | Your Docker Hub username |
+| **Settings → Secrets and variables → Actions → Secrets** | `DOCKERHUB_TOKEN` | A Docker Hub personal access token with read-only access |
+
+Create the token in Docker Hub's account security settings. Use a personal access token, not your Docker Hub account password. Do not place the token in this README, workflow file, or any committed file.
+
+The local backend image `gateway-lab-backend:local` is built by `backend-01` and reused by the other 19 backend services. Those services use `pull_policy: never`, so Compose does not try to download this local-only image from Docker Hub. The public `nginx:1.28-alpine` image and the backend's `python:3.12-alpine` base image still need to be pulled from Docker Hub.
+
+For pull requests created from a fork, GitHub does not provide repository secrets to the workflow. The Docker login and Docker integration steps are therefore skipped for forked pull requests; the inventory, Python, certificate, and Compose-configuration checks still run.
+
+If Docker Hub continues returning `429` after credentials have been configured, the registry may be throttling requests from the runner's shared network address. This is separate from the Nginx request-rate limit. Review the Actions log and retry after the registry-side limit has cleared.
 
 ## Resume wording
 

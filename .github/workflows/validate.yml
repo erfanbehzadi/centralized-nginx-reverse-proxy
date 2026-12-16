@@ -40,6 +40,10 @@ jobs:
             -keyout lab/certs/lab.key -out lab/certs/lab.crt \
             -config lab/certs/openssl.cnf -extensions v3_req \
             -subj "/CN=service01.lab.test"
+          # This is a short-lived, CI-only test key. The Nginx worker user
+          # inside the container must be able to read the bind-mounted file.
+          # Never apply this permission change to production private keys.
+          chmod 644 lab/certs/lab.key
 
       - name: Generate Nginx configuration
         run: python scripts/generate.py --inventory inventory/lab.json --mode lab --output build/lab

@@ -8,6 +8,7 @@
 ![Docker Compose](https://img.shields.io/badge/Docker-Compose-2496ED?logo=docker&logoColor=white)
 ![Python](https://img.shields.io/badge/Python-configuration%20generator-3776AB?logo=python&logoColor=white)
 ![Services](https://img.shields.io/badge/demo%20routes-20-0f766e)
+![GitHub Actions](https://github.com/erfanbehzadi/centralized-nginx-reverse-proxy/actions/workflows/validate.yml/badge.svg?branch=main)
 ![License](https://img.shields.io/badge/license-MIT-blue)
 
 [Architecture](#architecture) · [Run the lab](#run-the-20-service-lab) · [Production deployment](#production-deployment-on-ubuntu) · [Add a service](#add-a-service)
@@ -129,9 +130,9 @@ Stop the lab:
 ### Linux / macOS
 
 ```bash
-./scripts/start-lab.sh
-./scripts/test-lab.sh
-./scripts/stop-lab.sh
+bash ./scripts/start-lab.sh
+bash ./scripts/test-lab.sh
+bash ./scripts/stop-lab.sh
 ```
 
 The launch script generates the Nginx configuration from `inventory/lab.json`, creates a local self-signed certificate, and starts the gateway plus 20 isolated demo backends.
@@ -242,7 +243,7 @@ Install the generated gateway configuration:
 
 ```bash
 sudo GATEWAY_CERT_DIR=/etc/nginx/ssl/centralized-gateway \
-  ./scripts/install-internal-ca-ubuntu.sh inventory/production.private.json
+  bash ./scripts/install-internal-ca-ubuntu.sh inventory/production.private.json
 ```
 
 The installer checks the inventory, backs up existing gateway files, validates the configuration with `nginx -t`, and reloads Nginx only after validation succeeds. It is intended for a **dedicated gateway VM** and moves Ubuntu's stock `sites-enabled/default` symlink into its backup directory. It refuses to move a regular custom file.
@@ -253,7 +254,7 @@ Certificate renewal remains the responsibility of the internal PKI. Configure it
 
 ```bash
 sudo GATEWAY_CERT_DIR=/etc/nginx/ssl/centralized-gateway \
-  ./scripts/reload-after-certificate-renewal.sh inventory/production.private.json
+  bash ./scripts/reload-after-certificate-renewal.sh inventory/production.private.json
 ```
 
 The hook first verifies that the renewed certificate still covers every service hostname, then runs `nginx -t` and reloads Nginx only when both checks succeed.
@@ -265,7 +266,7 @@ Use the included Certbot installer only when every hostname is a real domain con
 ```bash
 export GATEWAY_CONTACT_EMAIL="ops-contact@your-owned-domain.example"
 sudo --preserve-env=GATEWAY_CONTACT_EMAIL \
-  ./scripts/deploy-ubuntu.sh inventory/production.private.json
+  bash ./scripts/deploy-ubuntu.sh inventory/production.private.json
 ```
 
 The installer requests one SAN certificate covering all inventory hostnames, installs the HTTPS virtual hosts, and creates a Certbot deploy hook that runs `nginx -t` and reloads Nginx after a successful renewal. Certbot retains the hostname set from the issued certificate configuration. For a public domain with private DNS records, a supported DNS-01 Certbot plugin may be used instead, but that workflow must be configured separately.
@@ -278,13 +279,13 @@ For an internal-CA certificate:
 
 ```bash
 sudo GATEWAY_CERT_DIR=/etc/nginx/ssl/centralized-gateway \
-  ./scripts/apply-config-ubuntu.sh inventory/production.private.json
+  bash ./scripts/apply-config-ubuntu.sh inventory/production.private.json
 ```
 
 For a Certbot-managed certificate:
 
 ```bash
-sudo ./scripts/apply-config-ubuntu.sh inventory/production.private.json
+sudo bash ./scripts/apply-config-ubuntu.sh inventory/production.private.json
 ```
 
 The update script rejects documentation-only example values, verifies that the active certificate covers every hostname, backs up the previous gateway-managed files, runs `nginx -t`, restores the previous files if validation fails, and reloads Nginx only after validation succeeds. When adding a new hostname, renew or reissue the SAN certificate with the full updated hostname list before applying the inventory.

@@ -18,8 +18,5 @@ fi
 
 python3 scripts/generate.py --inventory inventory/lab.json --mode lab --output build/lab
 docker compose -f lab/docker-compose.yml up --build -d
-printf '
-Lab started. HTTPS is exposed on https://<service-name>.lab.test:8443
-'
-printf 'Run: ./scripts/test-lab.sh
-'
+printf '\nLab started. HTTPS is exposed on https://<service-name>.lab.test:8443\n'
+printf 'Run: bash ./scripts/test-lab.sh\n'

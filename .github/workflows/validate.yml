@@ -64,7 +64,7 @@ jobs:
 
       - name: Test all 20 hostname routes
         if: ${{ github.event_name != 'pull_request' || github.event.pull_request.head.repo.full_name == github.repository }}
-        run: ./scripts/test-lab.sh
+        run: bash ./scripts/test-lab.sh
 
       - name: Collect Docker diagnostics on failure
         if: ${{ failure() && (github.event_name != 'pull_request' || github.event.pull_request.head.repo.full_name == github.repository) }}

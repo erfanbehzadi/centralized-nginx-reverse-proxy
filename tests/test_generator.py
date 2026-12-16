@@ -57,6 +57,19 @@ class InventoryValidationTests(unittest.TestCase):
         self.assertNotEqual(result.returncode, 0)
         self.assertIn("documentation-only", result.stderr)
 
+    def test_server_tokens_is_defined_once_for_gateway(self):
+        config_files = [
+            ROOT / "nginx" / "nginx.conf",
+            ROOT / "nginx" / "templates" / "00-gateway-global.conf",
+        ]
+        directives = [
+            line.strip()
+            for path in config_files
+            for line in path.read_text(encoding="utf-8").splitlines()
+            if line.strip().startswith("server_tokens ")
+        ]
+        self.assertEqual(directives, ["server_tokens off;"])
+
 
 if __name__ == "__main__":
     unittest.main()

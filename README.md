@@ -11,7 +11,7 @@
 ![GitHub Actions](https://github.com/erfanbehzadi/centralized-nginx-reverse-proxy/actions/workflows/validate.yml/badge.svg?branch=main)
 ![License](https://img.shields.io/badge/license-MIT-blue)
 
-[Architecture](#architecture) · [Run the lab](#run-the-20-service-lab) · [Production deployment](#production-deployment-on-ubuntu) · [Add a service](#add-a-service)
+**Quick navigation:** [Architecture](#architecture) · [Run the lab](#run-the-20-service-lab) · [Production deployment](#production-deployment-on-ubuntu) · [Add a service](#add-a-service) · [Tests](#development-and-tests)
 
 </div>
 
